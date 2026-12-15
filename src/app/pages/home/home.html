@@ -1,0 +1,85 @@
+<section class="narrow intro">
+  <h1>Check a link or message before you trust it.</h1>
+  <p class="lead muted">You get a risk score out of 100, and the reasons behind it.</p>
+
+  <form (ngSubmit)="scan()">
+    <div class="switch mode">
+      <button type="button" [class.active]="mode() === 'url'" (click)="switchMode('url')">Link</button>
+      <button type="button" [class.active]="mode() === 'message'" (click)="switchMode('message')">Message</button>
+    </div>
+
+    @if (mode() === 'url') {
+      <div class="row">
+        <input class="input mono" type="text" [formControl]="urlInput" autocomplete="off" spellcheck="false"
+               placeholder="https://" aria-label="Website link" />
+        <button type="submit" class="btn" [disabled]="loading()">
+          @if (loading()) {
+            <span class="spinner"></span>
+          }
+          Check
+        </button>
+      </div>
+    } @else {
+      <textarea class="input" rows="6" [formControl]="messageInput" aria-label="Message text"
+                placeholder="Paste the message here"></textarea>
+
+      <div class="msg-foot">
+        <div class="switch small">
+          @for (c of channels; track c) {
+            <button type="button" [class.active]="channel() === c" (click)="channel.set(c)">
+              {{ channelNames[c] }}
+            </button>
+          }
+        </div>
+        <button type="submit" class="btn" [disabled]="loading()">
+          @if (loading()) {
+            <span class="spinner"></span>
+          }
+          Check
+        </button>
+      </div>
+
+      @if (messageInput.value.length > 5000) {
+        <p class="error">Too long, keep it under 5000 characters.</p>
+      }
+    }
+
+    @if (error()) {
+      <p class="error">{{ error() }}</p>
+    }
+
+    <p class="examples small muted">
+      Try
+      @if (mode() === 'url') {
+        @for (ex of urlExamples; track ex; let last = $last) {
+          <button type="button" class="link-btn mono" (click)="useExample(ex)">{{ ex }}</button>{{ last ? '' : ',' }}
+        }
+      } @else {
+        @for (ex of messageExamples; track ex; let i = $index; let last = $last) {
+          <button type="button" class="link-btn" (click)="useExample(ex)" [title]="ex">example {{ i + 1 }}</button>{{ last ? '' : ',' }}
+        }
+      }
+    </p>
+  </form>
+</section>
+
+@if (recent().length) {
+  <section class="narrow recent">
+    <div class="recent-head">
+      <h2>Recent</h2>
+      <a routerLink="/history" class="link-btn small">All history</a>
+    </div>
+
+    <ul class="list">
+      @for (item of recent(); track item.id) {
+        <li>
+          <a [routerLink]="['/result', item.id]" [class]="item.verdict.toLowerCase()">
+            <span class="score v-text">{{ item.risk_score }}</span>
+            <span class="text" [class.mono]="item.scan_type === 'url'">{{ item.content }}</span>
+            <span class="when muted small">{{ item.created_at | date: 'd MMM' }}</span>
+          </a>
+        </li>
+      }
+    </ul>
+  </section>
+}

@@ -1,0 +1,167 @@
+.page {
+  padding-top: 40px;
+}
+
+.state {
+  padding: 80px 0;
+
+  .btn {
+    margin-top: 24px;
+  }
+}
+
+.top {
+  padding-top: 56px;
+}
+
+.meta {
+  margin: 0;
+}
+
+.score-line {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  margin: 8px 0 4px;
+}
+
+.score {
+  font-family: var(--display);
+  font-size: clamp(5rem, 13vw, 7.5rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.verdict {
+  font-family: var(--display);
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink-2);
+}
+
+.summary {
+  max-width: 560px;
+  margin: 0 0 40px;
+  font-size: 1.08rem;
+  color: var(--ink-2);
+}
+
+.content {
+  margin: 40px 0 0;
+  padding-left: 16px;
+  border-left: 2px solid var(--line);
+  color: var(--ink-2);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.why {
+  margin-top: 96px;
+}
+
+.intro {
+  margin: 6px 0 20px;
+}
+
+.checks > li {
+  padding: 20px 0;
+
+  &.off h3 {
+    color: var(--muted);
+  }
+}
+
+.check-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+
+  h3 {
+    flex: 1;
+  }
+}
+
+.math {
+  font-variant-numeric: tabular-nums;
+}
+
+.pts {
+  min-width: 40px;
+  text-align: right;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.check-head + p {
+  margin: 4px 0 0;
+}
+
+.reasons {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-2);
+
+  li {
+    padding: 2px 0;
+  }
+}
+
+.totals {
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--ink);
+
+  p {
+    display: flex;
+    justify-content: space-between;
+    margin: 0 0 8px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .note {
+    display: block;
+    margin-top: -4px;
+  }
+
+  .final {
+    margin-top: 20px;
+    font-size: 1.15rem;
+    font-weight: 500;
+  }
+}
+
+.links {
+  margin: 32px 0 0;
+  word-break: break-all;
+}
+
+.steps {
+  margin-top: 32px;
+
+  summary {
+    color: var(--muted);
+    cursor: pointer;
+
+    &:hover {
+      color: var(--ink);
+    }
+  }
+
+  ol {
+    margin: 12px 0 0;
+    padding-left: 20px;
+
+    li {
+      padding: 3px 0;
+    }
+  }
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 72px;
+}

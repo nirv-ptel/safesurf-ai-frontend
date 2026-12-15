@@ -1,0 +1,41 @@
+<div class="narrow page">
+  <h1>How it works</h1>
+  <p class="lead">
+    A link or message goes through up to five checks. Each check gives a score from 0 to 100 and
+    notes what it found. The scores are combined by weight into one risk score.
+  </p>
+
+  <section>
+    <h2>Weights</h2>
+    <ul class="list">
+      @for (w of weights; track w.label) {
+        <li class="row"><span>{{ w.label }}</span><span class="muted">{{ w.weight }}</span></li>
+      }
+    </ul>
+    <p class="muted small">
+      A check that can't run is left out and the others are scaled up. A clean blacklist result is
+      ignored, since new scam sites are often not listed yet. A link that is on a blacklist is always at least 90,
+      and one very strong warning sign can't be averaged away by checks that found nothing.
+    </p>
+  </section>
+
+  <section>
+    <h2>Verdicts</h2>
+    <ul class="list">
+      <li class="row safe"><span><i></i>Safe</span><span class="muted">0 to 30</span></li>
+      <li class="row suspicious"><span><i></i>Suspicious</span><span class="muted">31 to 60</span></li>
+      <li class="row dangerous"><span><i></i>Dangerous</span><span class="muted">61 to 100</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Good habits</h2>
+    <ul class="tips">
+      @for (tip of tips; track tip) {
+        <li>{{ tip }}</li>
+      }
+    </ul>
+  </section>
+
+  <a routerLink="/" class="btn">Check something</a>
+</div>

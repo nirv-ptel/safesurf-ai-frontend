@@ -1,0 +1,106 @@
+.intro {
+  padding-top: 96px;
+}
+
+h1 {
+  max-width: 600px;
+}
+
+.lead {
+  margin: 16px 0 48px;
+  font-size: 1.1rem;
+}
+
+.mode {
+  margin-bottom: 14px;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+
+  .input {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+textarea {
+  display: block;
+  resize: vertical;
+  min-height: 140px;
+}
+
+.msg-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.examples {
+  margin: 18px 0 0;
+
+  .link-btn {
+    max-width: 100%;
+    font-size: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-underline-offset: 3px;
+  }
+}
+
+.recent {
+  margin-top: 120px;
+}
+
+.recent-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.list a {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  padding: 14px 0;
+  text-decoration: none;
+
+  &:hover .text {
+    color: var(--ink);
+  }
+}
+
+.score {
+  width: 28px;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink-2);
+}
+
+.when {
+  flex-shrink: 0;
+}
+
+@media (max-width: 560px) {
+  .intro {
+    padding-top: 48px;
+  }
+
+  .row {
+    flex-direction: column;
+  }
+}

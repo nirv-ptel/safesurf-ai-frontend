@@ -1,0 +1,66 @@
+.gauge {
+  position: relative;
+  margin-inline: auto;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+path {
+  fill: none;
+  stroke-width: 16;
+}
+
+.zone {
+  stroke-width: 16;
+  opacity: 0.22;
+}
+
+.zone-safe {
+  stroke: var(--safe);
+}
+
+.zone-sus {
+  stroke: var(--suspicious);
+}
+
+.zone-danger {
+  stroke: var(--dangerous);
+}
+
+.value {
+  stroke: var(--v-color);
+  stroke-linecap: round;
+  animation: fill-arc 0.9s ease-out;
+}
+
+.reading {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.number {
+  font-family: var(--font-head);
+  font-size: 2.6rem;
+  font-weight: 800;
+  color: var(--v-color);
+}
+
+.out-of {
+  margin-left: 2px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+@keyframes fill-arc {
+  from {
+    stroke-dasharray: 0 100;
+  }
+}

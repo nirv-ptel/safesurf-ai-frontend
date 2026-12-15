@@ -1,0 +1,18 @@
+<header class="wrap bar">
+  <a routerLink="/" class="brand" (click)="closeMenu()">SafeSurf</a>
+
+  <button class="menu-btn link-btn" (click)="toggleMenu()" [attr.aria-expanded]="menuOpen()">
+    {{ menuOpen() ? 'Close' : 'Menu' }}
+  </button>
+
+  <nav [class.open]="menuOpen()">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+       (click)="closeMenu()">Scan</a>
+    <a routerLink="/history" routerLinkActive="active" (click)="closeMenu()">History</a>
+    <a routerLink="/how-it-works" routerLinkActive="active" (click)="closeMenu()">How it works</a>
+    @if (admin.loggedIn()) {
+      <a routerLink="/admin" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+         (click)="closeMenu()">Admin</a>
+    }
+  </nav>
+</header>

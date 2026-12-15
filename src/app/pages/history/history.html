@@ -1,0 +1,54 @@
+<div class="narrow page">
+  <h1>History</h1>
+  <p class="muted sub">{{ total() }} {{ total() === 1 ? 'check' : 'checks' }} from your network.</p>
+
+  <div class="filters small">
+    <div class="switch">
+      @for (opt of typeOptions; track opt.value) {
+        <button [class.active]="scanType() === opt.value" (click)="setType(opt.value)">{{ opt.label }}</button>
+      }
+    </div>
+    <div class="switch">
+      @for (v of verdictOptions; track v) {
+        <button [class.active]="verdict() === v" (click)="setVerdict(v)">{{ v || 'Any' }}</button>
+      }
+    </div>
+  </div>
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+  @if (items().length) {
+    <ul class="list" [class.dim]="loading()">
+      @for (item of items(); track item.id) {
+        <li>
+          <a [routerLink]="['/result', item.id]" [class]="item.verdict.toLowerCase()">
+            <span class="score v-text">{{ item.risk_score }}</span>
+            <span class="body">
+              <span class="text" [class.mono]="item.scan_type === 'url'">{{ item.content }}</span>
+              <span class="meta muted small">
+                <app-verdict-badge [verdict]="item.verdict" />
+                <span class="sep">&middot;</span> {{ item.scan_type === 'url' ? 'Link' : (item.channel ? channelNames[item.channel] : 'Message') }}
+                @if (item.scam_category) {
+                  <span class="sep">&middot;</span> {{ item.scam_category }}
+                }
+                <span class="sep">&middot;</span> {{ item.created_at | date: 'd MMM, h:mm a' }}
+              </span>
+            </span>
+          </a>
+        </li>
+      }
+    </ul>
+  } @else if (!loading() && !error()) {
+    <p class="muted empty">Nothing here yet. <a routerLink="/">Check something</a>.</p>
+  }
+
+  @if (totalPages() > 1) {
+    <div class="pager small">
+      <button class="link-btn" (click)="goTo(page() - 1)" [disabled]="page() === 1">&larr; Newer</button>
+      <span class="muted">{{ page() }} of {{ totalPages() }}</span>
+      <button class="link-btn" (click)="goTo(page() + 1)" [disabled]="page() === totalPages()">Older &rarr;</button>
+    </div>
+  }
+</div>

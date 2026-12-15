@@ -1,0 +1,33 @@
+# build output
+/dist
+/tmp
+/out-tsc
+/bazel-out
+
+# node
+/node_modules
+npm-debug.log*
+yarn-error.log*
+
+# Angular cache
+/.angular
+
+# misc
+/coverage
+.sass-cache/
+/connect.lock
+/libpeerconnection.log
+testem.log
+/typings
+__screenshots__/
+
+# editors / OS
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.history/
+*.sublime-workspace
+.DS_Store
+Thumbs.db
+desktop.ini

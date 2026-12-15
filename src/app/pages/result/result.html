@@ -1,0 +1,109 @@
+<div class="narrow page">
+  <a routerLink="/" class="link-btn small">&larr; New check</a>
+
+  @if (loading()) {
+    <p class="muted state">Loading&hellip;</p>
+  } @else if (!scan()) {
+    <div class="state">
+      <h1>Could not open this result.</h1>
+      <p class="error">{{ error() }}</p>
+      <a routerLink="/history" class="btn btn-quiet">Go to history</a>
+    </div>
+  } @else if (scan(); as s) {
+    <section class="top" [class]="verdictCss()">
+      <p class="meta muted small">
+        {{ s.scan_type === 'url' ? 'Link' : (s.channel ? channelNames[s.channel] + ' message' : 'Message') }}
+        <span class="sep">&middot;</span> {{ s.created_at | date: 'd MMM y, h:mm a' }}
+        @if (s.scam_category) {
+          <span class="sep">&middot;</span> {{ s.scam_category }}
+        }
+      </p>
+
+      <div class="score-line">
+        <span class="score v-text">{{ s.risk_score }}</span>
+        <span class="verdict">{{ s.verdict }}</span>
+      </div>
+
+      <p class="summary">{{ s.summary }}</p>
+
+      <app-score-scale [score]="s.risk_score" />
+
+      <p class="content" [class.mono]="s.scan_type === 'url'">{{ s.content }}</p>
+    </section>
+
+    <section class="why">
+      <h2>Why {{ s.risk_score }}</h2>
+      <p class="muted small intro">
+        Each check scores out of 100, then counts for its share of the total.
+      </p>
+
+      <ul class="list checks">
+        @for (c of checks(); track c.name) {
+          <li [class.off]="!c.counted">
+            <div class="check-head">
+              <h3>{{ c.label }}</h3>
+              @if (c.counted) {
+                <span class="math small muted">{{ c.score }} &times; {{ c.share }}% =</span>
+                <span class="pts">{{ c.points | number: '1.1-1' }}</span>
+              } @else {
+                <span class="math small muted">not counted</span>
+              }
+            </div>
+
+            @if (!c.available) {
+              <p class="small muted">Could not run for this scan.</p>
+            } @else if (!c.counted) {
+              <p class="small muted">Not on any blacklist. New scam sites are often not listed yet, so this is ignored.</p>
+            } @else if (c.reasons.length) {
+              <ul class="reasons small">
+                @for (r of c.reasons; track r) {
+                  <li>{{ r }}</li>
+                }
+              </ul>
+            } @else {
+              <p class="small muted">Nothing suspicious.</p>
+            }
+          </li>
+        }
+      </ul>
+
+      <div class="totals">
+        <p><span class="muted">Weighted total</span><span>{{ pointsTotal() | number: '1.0-0' }}</span></p>
+        @if (extraPoints() > 0) {
+          <p>
+            <span class="muted">Safety rule</span><span>+{{ extraPoints() }}</span>
+          </p>
+          @for (line of raisedBecause(); track line) {
+            <p class="small muted note">{{ line }}</p>
+          }
+        }
+        <p class="final" [class]="verdictCss()"><span>Risk score</span><span class="v-text">{{ s.risk_score }}</span></p>
+      </div>
+
+      @if (s.urls_found.length) {
+        <p class="small muted links">
+          Links in the message:
+          @for (u of s.urls_found; track u; let last = $last) {
+            <span class="mono">{{ u }}</span>{{ last ? '' : ', ' }}
+          }
+        </p>
+      }
+
+      @if (s.score_explanation?.length) {
+        <details class="steps">
+          <summary class="small">Show every step</summary>
+          <ol class="small muted">
+            @for (step of s.score_explanation; track $index) {
+              <li>{{ step }}</li>
+            }
+          </ol>
+        </details>
+      }
+    </section>
+
+    <div class="actions">
+      <a routerLink="/" class="btn">Check another</a>
+      <a routerLink="/history" class="btn btn-quiet">History</a>
+    </div>
+  }
+</div>

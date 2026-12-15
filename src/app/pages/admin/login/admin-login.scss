@@ -1,0 +1,22 @@
+.page {
+  width: min(360px, 100% - 48px);
+  margin: 0 auto;
+  padding-top: 96px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+h1 + p {
+  margin: 8px 0 36px;
+}
+
+label {
+  margin: 14px 0 6px;
+}
+
+.btn {
+  margin-top: 28px;
+}

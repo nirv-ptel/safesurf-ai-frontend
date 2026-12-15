@@ -1,0 +1,144 @@
+<div class="wrap page">
+  <div class="head">
+    <h1>Admin</h1>
+    <div class="actions small">
+      <button class="link-btn" (click)="refresh()">Refresh</button>
+      <button class="link-btn" (click)="logout()">Log out</button>
+    </div>
+  </div>
+
+  @if (stats(); as s) {
+    <dl class="stats">
+      <div><dt>Scans</dt><dd>{{ s.total_scans }}</dd></div>
+      <div><dt>Visitors</dt><dd>{{ s.visitors }}</dd></div>
+      <div><dt>Links</dt><dd>{{ s.url_checks }}</dd></div>
+      <div><dt>Messages</dt><dd>{{ s.message_checks }}</dd></div>
+      <div class="safe"><dt>Safe</dt><dd class="v-text">{{ s.safe }}</dd></div>
+      <div class="suspicious"><dt>Suspicious</dt><dd class="v-text">{{ s.suspicious }}</dd></div>
+      <div class="dangerous"><dt>Dangerous</dt><dd class="v-text">{{ s.dangerous }}</dd></div>
+    </dl>
+  }
+
+  <div class="switch tabs">
+    <button [class.active]="tab() === 'visitors'" (click)="tab.set('visitors')">Visitors ({{ visitors().length }})</button>
+    <button [class.active]="tab() === 'scans'" (click)="tab.set('scans')">All scans ({{ total() }})</button>
+  </div>
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+  @if (tab() === 'visitors') {
+    <div class="scroll" [class.dim]="loadingVisitors()">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>IP address</th>
+            <th>Location</th>
+            <th class="num">Links</th>
+            <th class="num">Messages</th>
+            <th class="num">Dangerous</th>
+            <th>Last seen</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (v of visitors(); track v.ip_address) {
+            <tr>
+              <td class="mono">{{ v.ip_address ?? 'unknown' }}</td>
+              <td class="muted">{{ location(v) }}</td>
+              <td class="num">{{ v.url_checks }}</td>
+              <td class="num">{{ v.message_checks }}</td>
+              <td class="num" [class.hot]="v.dangerous > 0">{{ v.dangerous }}</td>
+              <td class="muted">{{ v.last_seen | date: 'd MMM, h:mm a' }}</td>
+              <td class="num row-actions">
+                <button class="link-btn" (click)="showVisitorScans(v)">Scans</button>
+                <button class="link-btn danger" (click)="deleteVisitor(v)">Delete</button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="7" class="muted">No visitors yet.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <div class="filters small">
+      <div class="switch">
+        @for (opt of typeOptions; track opt.value) {
+          <button [class.active]="scanType() === opt.value" (click)="setType(opt.value)">{{ opt.label }}</button>
+        }
+      </div>
+      <div class="switch">
+        @for (v of verdictOptions; track v) {
+          <button [class.active]="verdict() === v" (click)="setVerdict(v)">{{ v || 'Any' }}</button>
+        }
+      </div>
+    </div>
+
+    <form class="search" (ngSubmit)="applyFilters()">
+      <input class="input" name="search" [(ngModel)]="search" placeholder="Search link or message text" />
+      <button class="btn btn-quiet" type="submit">Search</button>
+    </form>
+
+    @if (ipFilter()) {
+      <p class="small ip">
+        Showing scans from <span class="mono">{{ ipFilter() }}</span>
+        <button class="link-btn" (click)="clearIp()">Show all</button>
+      </p>
+    }
+
+    <div class="scroll" [class.dim]="loadingScans()">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Score</th>
+            <th>Content</th>
+            <th>From</th>
+            <th>When</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of scans(); track item.id) {
+            <tr [class]="item.verdict.toLowerCase()">
+              <td class="v-text score">{{ item.risk_score }}</td>
+              <td class="content">
+                <span [class.mono]="item.scan_type === 'url'">{{ item.content }}</span>
+                <small class="muted">
+                  <app-verdict-badge [verdict]="item.verdict" /> <span class="sep">&middot;</span>
+                  {{ item.scan_type === 'url' ? 'Link' : (item.channel ? channelNames[item.channel] : 'Message') }}
+                </small>
+              </td>
+              <td>
+                <span class="mono">{{ item.ip_address ?? 'unknown' }}</span>
+                <small class="muted">{{ location(item) }}</small>
+              </td>
+              <td class="muted">{{ item.created_at | date: 'd MMM, h:mm a' }}</td>
+              <td class="num row-actions">
+                <a class="link-btn" [routerLink]="['/result', item.id]">Open</a>
+                <button class="link-btn danger" (click)="deleteScan(item)">Delete</button>
+              </td>
+            </tr>
+          } @empty {
+            @if (!loadingScans()) {
+              <tr>
+                <td colspan="5" class="muted">No scans found.</td>
+              </tr>
+            }
+          }
+        </tbody>
+      </table>
+    </div>
+
+    @if (totalPages() > 1) {
+      <div class="pager small">
+        <button class="link-btn" (click)="goTo(page() - 1)" [disabled]="page() === 1">&larr; Newer</button>
+        <span class="muted">{{ page() }} of {{ totalPages() }}</span>
+        <button class="link-btn" (click)="goTo(page() + 1)" [disabled]="page() === totalPages()">Older &rarr;</button>
+      </div>
+    }
+  }
+</div>

@@ -1,0 +1,34 @@
+.track {
+  position: relative;
+  display: flex;
+  gap: 4px;
+  height: 4px;
+
+  span {
+    border-radius: 2px;
+    background: var(--v);
+    opacity: 0.3;
+  }
+}
+
+.dot {
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border: 3px solid var(--bg);
+  border-radius: 50%;
+  background: var(--ink);
+  transition: left 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.labels {
+  display: flex;
+  margin-top: 10px;
+
+  span:nth-child(1),
+  span:nth-child(2) {
+    width: 30%;
+  }
+}
